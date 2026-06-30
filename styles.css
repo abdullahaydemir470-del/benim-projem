@@ -1,0 +1,926 @@
+:root {
+  color-scheme: dark;
+  --bg: #030612;
+  --panel: rgba(20, 13, 42, 0.74);
+  --panel-strong: rgba(31, 20, 61, 0.88);
+  --line: rgba(170, 103, 255, 0.24);
+  --text: #f8f6ff;
+  --muted: #aaa3bb;
+  --purple: #a34cff;
+  --violet: #6c30ff;
+  --cyan: #43e7ff;
+  --pink: #ff5be7;
+  --gold: #ffd66e;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at 72% 13%, #241051 0 17%, transparent 39%),
+    radial-gradient(circle at 28% 0%, #06183a 0 12%, transparent 31%), var(--bg);
+  color: var(--text);
+}
+
+body {
+  display: grid;
+  place-items: start center;
+  overflow-x: hidden;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  position: relative;
+  width: min(100%, 430px);
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 24px 18px 112px;
+  background:
+    radial-gradient(circle at 76% 19%, rgba(169, 83, 255, 0.52), transparent 12%),
+    radial-gradient(circle at 112% 25%, rgba(153, 82, 255, 0.42), transparent 32%),
+    linear-gradient(145deg, rgba(2, 5, 18, 0.3), rgba(7, 4, 20, 0.94));
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.65);
+}
+
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 70px -140px auto auto;
+  width: 330px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 38%, rgba(255, 255, 255, 0.2), transparent 3%),
+    linear-gradient(118deg, transparent 0 45%, rgba(177, 96, 255, 0.9) 47%, rgba(232, 202, 255, 0.85) 49%, transparent 52%),
+    repeating-linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0 3px, transparent 4px 16px),
+    radial-gradient(circle at 32% 30%, #4b2479, #15162f 54%, #080915 71%);
+  filter: drop-shadow(0 0 36px rgba(164, 76, 255, 0.82));
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 350px -40px auto auto;
+  width: 145px;
+  height: 250px;
+  background:
+    linear-gradient(to top, rgba(85, 34, 157, 0.52), rgba(172, 79, 255, 0.16), transparent),
+    linear-gradient(90deg, transparent 18%, rgba(168, 80, 255, 0.75) 19% 21%, transparent 22% 47%, rgba(204, 154, 255, 0.8) 48% 51%, transparent 52%);
+  clip-path: polygon(48% 0, 62% 35%, 56% 35%, 70% 100%, 22% 100%, 37% 35%, 31% 35%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#ffffff 0.7px, transparent 0.8px),
+    radial-gradient(#9f5cff 0.9px, transparent 1px);
+  background-position: 0 0, 34px 64px;
+  background-size: 74px 74px, 115px 115px;
+  opacity: 0.32;
+  animation: drift 24s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  to { transform: translateY(72px); }
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  display: none;
+}
+
+.screen.active { display: block; }
+
+.topbar,
+.screen-header,
+.section-row,
+.currency,
+.quick-grid,
+.game-actions,
+.quiz-progress {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  min-height: 46px;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.brand span,
+.eyebrow,
+.text-action,
+.activity-list em,
+.quiz-feedback.good {
+  color: var(--purple);
+}
+
+.currency,
+.glass-panel,
+.bottom-nav {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(31, 22, 64, 0.8), rgba(6, 8, 24, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 44px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.currency {
+  gap: 9px;
+  height: 36px;
+  padding: 0 8px 0 13px;
+  border-radius: 999px;
+}
+
+.gem {
+  width: 17px;
+  height: 17px;
+  background: linear-gradient(135deg, #fff, var(--purple) 58%, #4f19c9);
+  clip-path: polygon(50% 0, 92% 33%, 50% 100%, 8% 33%);
+}
+
+.icon-button,
+.avatar,
+.round-link,
+.back-button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(151, 78, 255, 0.18);
+}
+
+.icon-button {
+  width: 25px;
+  height: 25px;
+  color: var(--purple);
+  font-weight: 800;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(168, 95, 255, 0.44);
+}
+
+.avatar span,
+.yigit-portrait span {
+  width: 62%;
+  height: 62%;
+  border-radius: 50% 50% 44% 44%;
+  background:
+    radial-gradient(circle at 35% 37%, var(--purple) 0 5%, transparent 6%),
+    radial-gradient(circle at 64% 37%, var(--purple) 0 5%, transparent 6%),
+    linear-gradient(#10101c, #05040d);
+  box-shadow: 0 0 22px rgba(163, 76, 255, 0.7);
+}
+
+.hero {
+  min-height: 292px;
+  padding-top: 76px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.48rem, 13vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: 4px;
+  text-shadow: 0 0 17px rgba(255, 255, 255, 0.24);
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 245px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.hero-indicator {
+  display: flex;
+  gap: 5px;
+  margin-top: 25px;
+}
+
+.hero-indicator span,
+.hero-indicator i {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--purple);
+}
+
+.hero-indicator span { width: 28px; }
+.hero-indicator i { width: 15px; opacity: 0.35; }
+
+.score-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 108px;
+  padding: 18px 20px 28px;
+  border-radius: 20px;
+}
+
+.score-icon,
+.mini-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 20%, #8c4eff, #35106a 70%);
+  box-shadow: 0 0 26px rgba(155, 75, 255, 0.5);
+  font-weight: 950;
+}
+
+.score-card span,
+.activity-list time,
+.helper-text {
+  color: var(--muted);
+}
+
+.score-card strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.75rem;
+}
+
+#score-wave {
+  position: absolute;
+  left: 192px;
+  right: 60px;
+  bottom: 10px;
+  width: calc(100% - 252px);
+  height: 24px;
+  opacity: 0.96;
+}
+
+.round-link {
+  width: 38px;
+  height: 38px;
+  font-size: 2rem;
+}
+
+.quick-access,
+.activity-list,
+.mission-card {
+  margin-top: 22px;
+}
+
+.quick-access h2,
+.section-row h2 {
+  margin: 0 0 14px;
+  color: #8c779f;
+  font-size: 0.96rem;
+  letter-spacing: 0.4px;
+}
+
+.quick-grid {
+  gap: 12px;
+}
+
+.quick-tile {
+  flex: 1;
+  min-width: 0;
+  height: 78px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(19, 16, 38, 0.72);
+  display: grid;
+  place-items: center;
+  gap: 8px;
+}
+
+.quick-tile strong {
+  max-width: 100%;
+  font-size: 0.7rem;
+  line-height: 1.1;
+}
+
+.tile-icon,
+.bottom-nav span:not(.plus-button span) {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  color: var(--purple);
+}
+
+.orbit-icon::before {
+  content: "";
+  position: absolute;
+  inset: 8px 2px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+
+.orbit-icon::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cube-icon::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 3px solid currentColor;
+  transform: rotate(30deg) skewY(-10deg);
+}
+
+.rocket-icon::before {
+  content: "";
+  position: absolute;
+  inset: 4px 10px 9px;
+  border: 3px solid currentColor;
+  border-radius: 50% 50% 45% 45%;
+  transform: rotate(42deg);
+}
+
+.rocket-icon::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+}
+
+.star-icon::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%);
+}
+
+.mission-card {
+  position: relative;
+  min-height: 152px;
+  padding: 22px 138px 22px 18px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.mission-card::before,
+.planet-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.42), transparent 2%),
+    radial-gradient(circle at 73% 35%, rgba(163, 76, 255, 0.8), transparent 21%),
+    linear-gradient(135deg, rgba(71, 23, 130, 0.34), transparent 55%);
+  pointer-events: none;
+}
+
+.mission-card h2 {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.mission-card p:not(.eyebrow) {
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.text-action {
+  padding: 0;
+  background: transparent;
+  font-weight: 900;
+}
+
+.text-action span { font-size: 1.4em; }
+
+.astronaut {
+  position: absolute;
+  right: 24px;
+  bottom: 10px;
+  width: 92px;
+  height: 126px;
+}
+
+.helmet {
+  position: absolute;
+  inset: 3px 15px auto;
+  height: 58px;
+  border-radius: 50%;
+  border: 8px solid #1b1e32;
+  background: radial-gradient(circle at 50% 45%, #42215f, #090a13 62%);
+}
+
+.body {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  bottom: 0;
+  height: 75px;
+  border-radius: 22px 22px 12px 12px;
+  background: linear-gradient(110deg, #262940, #0b0c17);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.activity-list {
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.section-row {
+  justify-content: space-between;
+  padding: 18px 16px 0;
+}
+
+.section-row button {
+  background: transparent;
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 850;
+}
+
+.activity-list article {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  border-top: 1px solid rgba(170, 103, 255, 0.15);
+}
+
+.activity-list strong,
+.activity-list em {
+  display: block;
+  font-style: normal;
+}
+
+.activity-list time {
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.mini-badge {
+  width: 42px;
+  height: 42px;
+}
+
+.mini-badge.nav::before,
+.mini-badge.cube::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--purple);
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.mini-badge.cube::before {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  width: min(calc(100% - 32px), 396px);
+  height: 72px;
+  padding: 8px;
+  border-radius: 22px;
+}
+
+.bottom-nav button {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  background: transparent;
+  color: #8f8c9e;
+}
+
+.bottom-nav button.active {
+  color: var(--purple);
+}
+
+.bottom-nav strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-icon::before,
+.profile-icon::before {
+  content: "";
+  position: absolute;
+  inset: 8px 5px 5px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+}
+
+.profile-icon::before {
+  inset: 5px 7px;
+  border: 3px solid currentColor;
+  border-radius: 50% 50% 45% 45%;
+  background: transparent;
+  clip-path: none;
+}
+
+.plus-button span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--purple);
+  color: #fff;
+  font-size: 2.1rem;
+  background: rgba(91, 34, 172, 0.28);
+  box-shadow: 0 0 22px rgba(163, 76, 255, 0.42);
+}
+
+.screen-header {
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.screen-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.back-button {
+  width: 42px;
+  height: 42px;
+  font-size: 2rem;
+}
+
+.planet-stage {
+  position: relative;
+  height: 300px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.space-orbits {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-15deg);
+}
+
+.space-orbits::before,
+.space-orbits::after {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  border: inherit;
+  border-radius: inherit;
+}
+
+.space-orbits::after {
+  inset: 62px;
+}
+
+.planet-3d {
+  position: relative;
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  background: var(--planet);
+  box-shadow: inset -34px -18px 42px rgba(0, 0, 0, 0.52), inset 18px 12px 24px rgba(255, 255, 255, 0.17), 0 0 46px var(--glow);
+  transform-style: preserve-3d;
+  animation: planetSpin 8s linear infinite;
+}
+
+.planet-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(255,255,255,0.07) 13px 15px);
+  mix-blend-mode: screen;
+}
+
+.planet-3d.ring::after {
+  content: "";
+  position: absolute;
+  inset: 55px -42px;
+  border: 10px solid rgba(232, 203, 151, 0.78);
+  border-left-color: rgba(153, 103, 71, 0.24);
+  border-right-color: rgba(255, 230, 173, 0.94);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-18deg);
+}
+
+@keyframes planetSpin {
+  to { background-position: 170px 0; }
+}
+
+.planet-selector {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 1px 10px;
+  scrollbar-width: none;
+}
+
+.planet-selector::-webkit-scrollbar { display: none; }
+
+.planet-selector button {
+  flex: 0 0 auto;
+  padding: 10px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(170, 103, 255, 0.24);
+  background: rgba(20, 13, 42, 0.74);
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.planet-selector button.active {
+  color: #fff;
+  border-color: rgba(163, 76, 255, 0.78);
+  box-shadow: 0 0 20px rgba(163, 76, 255, 0.22);
+}
+
+.planet-info {
+  padding: 18px;
+  border-radius: 18px;
+}
+
+.planet-info h3,
+.quiz-card h3,
+.explorer-card h3,
+.log-card h3 {
+  margin: 0 0 10px;
+}
+
+.planet-info p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.stat-grid,
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.stat-grid span,
+.badge-grid article {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-grid strong,
+.badge-grid strong {
+  display: block;
+  color: var(--cyan);
+  font-size: 1rem;
+}
+
+.stat-grid small,
+.badge-grid span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.helper-text {
+  margin: 0 0 15px;
+  line-height: 1.45;
+}
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.puzzle-card {
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(170, 103, 255, 0.24);
+  border-radius: 16px;
+  background: rgba(19, 16, 38, 0.78);
+}
+
+.puzzle-card.selected {
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(67, 231, 255, 0.2);
+}
+
+.puzzle-card.correct {
+  border-color: rgba(95, 255, 179, 0.75);
+}
+
+.planet-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: inset -8px -7px 12px rgba(0, 0, 0, 0.35), 0 0 16px var(--glow);
+}
+
+.game-actions {
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.primary-action,
+.ghost-action {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 14px;
+  font-weight: 900;
+}
+
+.primary-action {
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+}
+
+.ghost-action {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.feedback,
+.quiz-card,
+.explorer-card,
+.log-card {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.quiz-card {
+  color: var(--text);
+}
+
+.quiz-progress {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-progress span {
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.quiz-progress i {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--purple) var(--progress, 12.5%), rgba(255,255,255,0.1) 0);
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+}
+
+.answers button {
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid rgba(170, 103, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  text-align: left;
+}
+
+.answers button.correct {
+  border-color: rgba(95, 255, 179, 0.75);
+  background: rgba(95, 255, 179, 0.11);
+}
+
+.answers button.wrong {
+  border-color: rgba(255, 91, 120, 0.85);
+  background: rgba(255, 91, 120, 0.12);
+}
+
+.quiz-feedback {
+  min-height: 22px;
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.explorer-card {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.yigit-portrait {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,0.12), transparent 17%),
+    linear-gradient(145deg, #30115f, #050611);
+  box-shadow: 0 0 30px rgba(163, 76, 255, 0.25);
+}
+
+.yigit-portrait span {
+  width: 52px;
+  height: 52px;
+}
+
+.badge-grid {
+  margin-top: 12px;
+}
+
+.badge-grid article {
+  text-align: center;
+}
+
+.badge-grid strong {
+  color: var(--gold);
+  font-size: 1.35rem;
+}
+
+.log-card p {
+  color: var(--muted);
+}
+
+@media (min-width: 431px) {
+  .app-shell {
+    margin: 18px 0;
+    min-height: 900px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 30px;
+  }
+
+  .bottom-nav {
+    position: absolute;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-shell { padding-inline: 14px; }
+  .quick-grid { gap: 8px; }
+  .quick-tile { height: 78px; }
+  .mission-card { padding-right: 102px; }
+  .astronaut { right: 12px; transform: scale(0.82); transform-origin: bottom right; }
+  .activity-list article { grid-template-columns: auto 1fr; }
+  .activity-list time { grid-column: 2; }
+}

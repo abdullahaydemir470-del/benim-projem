@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>UrazVerse Uzay Akademisi</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="UrazVerse Uzay Akademisi">
+      <section class="screen active" id="home-screen" data-screen="home">
+        <div class="starfield" aria-hidden="true"></div>
+        <header class="topbar">
+          <div class="brand">UR<span>A</span>ZVERSE</div>
+          <div class="currency" aria-label="Uraz puanı">
+            <span class="gem"></span>
+            <strong id="point-balance">1.250</strong>
+            <button class="icon-button" type="button" aria-label="Puan ekle">+</button>
+          </div>
+          <button class="avatar" type="button" data-screen-target="explorer" aria-label="Yiğit kaşifi aç">
+            <span></span>
+          </button>
+        </header>
+
+        <section class="hero">
+          <p class="eyebrow">HOŞ GELDİN</p>
+          <h1>URAZVERSE</h1>
+          <p>Keşfet, öğren, çöz. Evren Yiğit ile seninle genişliyor.</p>
+          <div class="hero-indicator" aria-hidden="true"><span></span><i></i></div>
+        </section>
+
+        <section class="score-card glass-panel">
+          <div class="score-icon">U</div>
+          <div>
+            <span>URAZ AKADEMİ PUANI</span>
+            <strong id="academy-score">12.750</strong>
+          </div>
+          <canvas id="score-wave" width="260" height="54" aria-hidden="true"></canvas>
+          <button class="round-link" type="button" data-screen-target="quiz" aria-label="Bilgi yarışmasına git">›</button>
+        </section>
+
+        <section class="quick-access" aria-labelledby="quick-title">
+          <h2 id="quick-title">HIZLI ERİŞİM</h2>
+          <div class="quick-grid">
+            <button class="quick-tile" type="button" data-screen-target="planets">
+              <span class="tile-icon orbit-icon"></span>
+              <strong>GEZEGENLER</strong>
+            </button>
+            <button class="quick-tile" type="button" data-screen-target="puzzle">
+              <span class="tile-icon cube-icon"></span>
+              <strong>PUZZLE</strong>
+            </button>
+            <button class="quick-tile" type="button" data-screen-target="quiz">
+              <span class="tile-icon rocket-icon"></span>
+              <strong>QUIZ</strong>
+            </button>
+            <button class="quick-tile" type="button" data-screen-target="explorer">
+              <span class="tile-icon star-icon"></span>
+              <strong>YİĞİT</strong>
+            </button>
+          </div>
+        </section>
+
+        <section class="mission-card glass-panel">
+          <div>
+            <p class="eyebrow">YENİ GÖREV</p>
+            <h2>Kozmik Yolculuk</h2>
+            <p>Yiğit'in görevlerine katıl, gezegen kartlarını aç ve yıldız rozetleri kazan.</p>
+            <button class="text-action" type="button" data-screen-target="planets">HEMEN BAŞLA <span>›</span></button>
+          </div>
+          <div class="astronaut" aria-hidden="true">
+            <span class="helmet"></span>
+            <span class="body"></span>
+          </div>
+        </section>
+
+        <section class="activity-list glass-panel" aria-labelledby="activity-title">
+          <div class="section-row">
+            <h2 id="activity-title">SON ETKİNLİKLER</h2>
+            <button type="button" data-screen-target="explorer">TÜMÜNÜ GÖR ›</button>
+          </div>
+          <article><span class="mini-badge">U</span><div><strong>Günlük Uzay Görevi</strong><em>+ 50 URAZ</em></div><time>2 saat önce</time></article>
+          <article><span class="mini-badge nav"></span><div><strong>Mars bulmacası çözüldü</strong><em>+ 150 URAZ</em></div><time>5 saat önce</time></article>
+          <article><span class="mini-badge cube"></span><div><strong>Satürn kartı açıldı</strong><em>+ 300 URAZ</em></div><time>1 gün önce</time></article>
+        </section>
+      </section>
+
+      <section class="screen" id="planets-screen" data-screen="planets">
+        <header class="screen-header">
+          <button class="back-button" type="button" data-screen-target="home">‹</button>
+          <div><p class="eyebrow">3B ATLAS</p><h2>Gezegenleri Keşfet</h2></div>
+        </header>
+        <div class="planet-stage glass-panel">
+          <div class="space-orbits" aria-hidden="true"></div>
+          <div class="planet-3d" id="planet-visual"></div>
+        </div>
+        <div class="planet-selector" id="planet-selector" aria-label="Gezegen seç"></div>
+        <article class="planet-info glass-panel" id="planet-info"></article>
+      </section>
+
+      <section class="screen" id="puzzle-screen" data-screen="puzzle">
+        <header class="screen-header">
+          <button class="back-button" type="button" data-screen-target="home">‹</button>
+          <div><p class="eyebrow">EĞİTİCİ OYUN</p><h2>Gezegen Sırası Puzzle</h2></div>
+        </header>
+        <p class="helper-text">Gezegenleri Güneş'e yakınlık sırasına göre diz. Doğru sırada her kart parlayacak.</p>
+        <div class="puzzle-board" id="puzzle-board"></div>
+        <div class="game-actions">
+          <button class="primary-action" type="button" id="check-puzzle">Kontrol Et</button>
+          <button class="ghost-action" type="button" id="shuffle-puzzle">Karıştır</button>
+        </div>
+        <div class="feedback glass-panel" id="puzzle-feedback">Yiğit hazır: Merkür ile başla, Neptün ile bitir.</div>
+      </section>
+
+      <section class="screen" id="quiz-screen" data-screen="quiz">
+        <header class="screen-header">
+          <button class="back-button" type="button" data-screen-target="home">‹</button>
+          <div><p class="eyebrow">BİLGİ YARIŞMASI</p><h2>Kozmik Quiz</h2></div>
+        </header>
+        <section class="quiz-card glass-panel">
+          <div class="quiz-progress"><span id="quiz-step">1/8</span><i id="quiz-meter"></i></div>
+          <h3 id="quiz-question"></h3>
+          <div class="answers" id="quiz-answers"></div>
+          <p id="quiz-feedback" class="quiz-feedback"></p>
+        </section>
+      </section>
+
+      <section class="screen" id="explorer-screen" data-screen="explorer">
+        <header class="screen-header">
+          <button class="back-button" type="button" data-screen-target="home">‹</button>
+          <div><p class="eyebrow">KAŞİF PROFİLİ</p><h2>Yiğit</h2></div>
+        </header>
+        <section class="explorer-card glass-panel">
+          <div class="yigit-portrait" aria-hidden="true"><span></span></div>
+          <div>
+            <h3>Yiğit, UrazVerse Kaşifi</h3>
+            <p>Meraklı, cesur ve not defteri her zaman açık. Görevi: zor uzay bilgilerini kısa görevlerle anlaşılır hale getirmek.</p>
+          </div>
+        </section>
+        <div class="badge-grid">
+          <article class="glass-panel"><strong>8</strong><span>Gezegen Kartı</span></article>
+          <article class="glass-panel"><strong>6</strong><span>Quiz Rozeti</span></article>
+          <article class="glass-panel"><strong>3</strong><span>Puzzle Serisi</span></article>
+        </div>
+        <section class="log-card glass-panel">
+          <h3>Yiğit'in Notları</h3>
+          <p id="explorer-note">Bugün Jüpiter'in fırtınalarını inceliyoruz. Büyük Kırmızı Leke, Dünya'dan daha geniş bir fırtına sistemi.</p>
+          <button class="primary-action" type="button" id="new-note">Yeni Not</button>
+        </section>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Ana gezinme">
+        <button class="active" type="button" data-screen-target="home"><span class="home-icon"></span><strong>Ana Sayfa</strong></button>
+        <button type="button" data-screen-target="planets"><span class="orbit-icon"></span><strong>Keşfet</strong></button>
+        <button class="plus-button" type="button" data-screen-target="puzzle"><span>+</span></button>
+        <button type="button" data-screen-target="quiz"><span class="rocket-icon"></span><strong>Quiz</strong></button>
+        <button type="button" data-screen-target="explorer"><span class="profile-icon"></span><strong>Profil</strong></button>
+      </nav>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
